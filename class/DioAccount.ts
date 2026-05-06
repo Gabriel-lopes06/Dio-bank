@@ -18,21 +18,40 @@ export abstract class DioAccount {
     return this.name
   }
 
-  deposit = (): void => {
-    if(this.validateStatus()){
-      console.log('Voce depositou')
+  deposit = (value: number): string => {
+    this.validateStatus()
+    
+    if(value <= 0){
+      return('valor inválido')
     }
+
+    this.balance += value
+
+    return(`você depositou ${value} reais.`)
   }
 
-  withdraw = (): void => {
-    console.log('Voce sacou')
+  withdraw = (value:number): string => {
+    this.validateStatus()
+      
+    if(value <= 0){
+      return('valor de saque inválido')
+    }
+
+    if(value > this.balance){
+      return('valor de saque maior que saldo bancário')
+    }
+
+    this.balance -= value
+
+    return(`você sacou ${value} reais.`)
   }
 
   getBalance = (): void => {
     console.log(this.balance)
   }
-
-  private validateStatus = (): boolean => {
+/* troquei o validate status de private para protected, já que eu gostaria que a minha
+CompanyAccount só herde o validate status, sem precisar de herdar atributos que não gostaria. */
+  protected validateStatus = (): boolean => {
     if (this.status) {
       return this.status
     }
