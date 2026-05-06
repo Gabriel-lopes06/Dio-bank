@@ -6,7 +6,16 @@ export class CompanyAccount extends DioAccount {
     super(name, accountNumber)
   }
 
-  getLoan = (): void => {
-    console.log('Voce pegou um empréstimo')
-  }
+  getLoan = (value: number): string => {
+    this.validateStatus()
+    
+    if(value <= 0){
+      throw new Error('valor de empréstimo não disponível')
+    }
+
+    this.balance += value
+
+    return('o  valor da requisição do empréstimo já está disponível na sua conta')
+}
+
 }
