@@ -13,8 +13,7 @@ export class CompanyAccount extends DioAccount {
       throw new Error('valor de empréstimo não disponível')
     }
 
-    this.balance += value
-
+    this.setBalance(value)
     return('o  valor da requisição do empréstimo já está disponível na sua conta')
 }
 

@@ -1,13 +1,17 @@
 export abstract class DioAccount {
   private name: string
   private readonly accountNumber: number
-  balance: number = 0
+  private balance: number = 0
   private status: boolean = true
 
   constructor(name: string, accountNumber: number){
     this.name = name
     this.accountNumber = accountNumber
   }
+
+  setBalance = (value: number): void => {
+    this.balance += value
+  } 
 
   setName = (name: string): void => {
     this.name = name
